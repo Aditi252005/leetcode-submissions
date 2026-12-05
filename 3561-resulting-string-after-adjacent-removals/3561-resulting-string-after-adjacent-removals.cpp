@@ -5,13 +5,13 @@ public:
         stack<char> st;
 
         for(int i=0;i<n;i++){
-            if(!st.empty()){
-                if(abs(st.top()-s[i])==1) {st.pop();continue;}
-                else if((st.top()=='a' && s[i]=='z') || (st.top()=='z' && s[i]=='a')) {st.pop();continue;}
+            if(!st.empty() && (abs(st.top()-s[i])==1 || abs(st.top()-s[i])==25)) {
+                st.pop();
+                continue;
             }
-            st.push(s[i]);
+            else st.push(s[i]);
         }
-        
+
         string ans;
         while(!st.empty()){
             ans.push_back(st.top());
